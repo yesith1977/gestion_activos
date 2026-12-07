@@ -348,93 +348,18 @@
 
 
 
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-
-                new Chart(
-                    document.getElementById('tipoActivos'), {
-                        type: 'bar',
-                        data: {
-                            labels: [
-                                'CPU',
-                                'Monitores',
-                                'Teléfonos',
-                                'Portátiles'
-                            ],
-                            datasets: [{
- data: [
-    {{ $totalActivos }},
-    {{ $totalMonitoresActivos }},
-    {{ $totalTelefonosActivos }},
-    {{ $totalPortatilActivos }}
-],
-                                backgroundColor: [
-                                    '#0d6efd',
-                                    '#198754',
-                                    '#dc3545',
-                                    '#6c757d'
-                                ]
-                            }]
-                        },
-                        options: {
-                            responsive: true,
-                            plugins: {
-                                legend: {
-                                    display: false
-                                }
-                            }
-                        }
-                    }
-                );
-
-            });
-        </script>
-
-        <script>
-            document.addEventListener('DOMContentLoaded', function() {
-
-                new Chart(
-                    document.getElementById('estadoActivos'), {
-                        type: 'doughnut',
-
-                        data: {
-
-                            labels: [
-                                'Activos',
-                                'Inactivos'
-                            ],
-
-                            datasets: [{
-
-data: [
-    {{ $totalActivosEstado1 }},
-    {{ $totalActivosEstado0 }}
-],
-                                backgroundColor: [
-                                    '#8addb6',
-                                    '#dc356d'
-                                ]
-
-                            }]
-
-                        },
-
-                        options: {
-
-                            responsive: true,
-                            maintainAspectRatio: false,
-
-                            plugins: {
-                                legend: {
-                                    position: 'bottom'
-                                }
-                            }
-
-                        }
-
-                    }
-                );
-
-            });
+        <script type="application/json" id="dashboard-chart-data">
+            {
+                "types": [
+                    @json($totalActivos),
+                    @json($totalMonitoresActivos),
+                    @json($totalTelefonosActivos),
+                    @json($totalPortatilActivos)
+                ],
+                "states": [
+                    @json($totalActivosEstado1),
+                    @json($totalActivosEstado0)
+                ]
+            }
         </script>
         @endsection
