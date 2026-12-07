@@ -271,11 +271,12 @@
 
                             <table class="table table-striped table-hover mb-0 dashboard-movimientos-table">
                                 <colgroup>
-                                    <col style="width: 14%">
-                                    <col style="width: 14%">
+                                    <col style="width: 12%">
+                                    <col style="width: 10%">
+                                    <col style="width: 16%">
+                                    <col style="width: 18%">
+                                    <col style="width: 24%">
                                     <col style="width: 20%">
-                                    <col style="width: 26%">
-                                    <col style="width: 26%">
                                 </colgroup>
 
                                 <thead>
@@ -284,6 +285,7 @@
 
                                         <th>Fecha</th>
                                         <th>RPM</th>
+                                        <th>Tipo de activo</th>
                                         <th>Movimiento</th>
                                         <th>Observación</th>
                                         <th>Responsable</th>
@@ -304,6 +306,10 @@
 
                                         <td>
                                             {{ $mov->rpm }}
+                                        </td>
+
+                                        <td>
+                                            {{ $mov->activo?->tipo?->nombreti ?? '—' }}
                                         </td>
 
                                         <td>

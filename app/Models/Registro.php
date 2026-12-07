@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Registro extends Model
 {
@@ -31,6 +32,15 @@ class Registro extends Model
             Movimiento::class,
             'movimiento',
             'idmov'
+        );
+    }
+
+    public function activo(): BelongsTo
+    {
+        return $this->belongsTo(
+            activos::class,
+            'rpm',
+            'rpm'
         );
     }
 

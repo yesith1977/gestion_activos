@@ -4,8 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\activos;
 use App\Models\Registro;
-use App\Models\Oficina;
-use App\Models\Movimiento;
 
 class DashboardController extends Controller
 {
@@ -38,7 +36,11 @@ class DashboardController extends Controller
                 ->count(),
             'totalActivosEstado1' => activos::where('estado', 1)->count(),
             'totalActivosEstado0' => activos::where('estado', 0)->count(),
-            'ultimosMovimientos' => Registro::with(['tipoMovimiento', 'usuarioResponsable'])
+            'ultimosMovimientos' => Registro::with([
+                'tipoMovimiento',
+                'usuarioResponsable',
+                'activo.tipo',
+            ])
                 ->orderByDesc('oidreg')
                 ->limit(50)
                 ->get(),
