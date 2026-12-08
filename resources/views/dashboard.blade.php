@@ -6,7 +6,6 @@
 
     <div class="card shadow">
 
-    <h5>Versión Producción 07-12-2026</h5>
 
         <div class="card-header text-white"
             style="background-color:#0f172a;">
