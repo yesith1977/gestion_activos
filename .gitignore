@@ -25,3 +25,12 @@ _ide_helper.php
 Homestead.json
 Homestead.yaml
 Thumbs.db
+# Electron
+dist/
+dist-electron/
+release/
+*.exe
+GestionActivosDesktop/node_modules/
+GestionActivosDesktop/dist/
+GestionActivosDesktop/dist-electron/
+GestionActivosDesktop/*.exe

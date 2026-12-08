@@ -1,0 +1,29 @@
+{
+  "name": "gestionactivosdesktop",
+  "version": "1.0.0",
+  "description": "Sistema de Gestión de Activos",
+  "main": "main.js",
+  "author": "Yesith Mondol",
+  "license": "ISC",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.yesith.gestionactivos",
+    "productName": "Gestion Activos",
+    "win": {
+      "target": "nsis",
+      "icon": "icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}
