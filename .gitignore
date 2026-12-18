@@ -1,10 +1,17 @@
 *.log
 .DS_Store
+# Variables privadas
 .env
-.env.backup
-.env.production
-.phpactor.json
-.phpunit.result.cache
+.env.*
+!.env.example
+
+# Respaldos
+*.bak
+*.backup
+*.backup.*
+*.tar.gz
+/phpactor.json
+/phpunit.result.cache
 /.codex
 /.cursor/
 /.idea
@@ -30,7 +37,18 @@ dist/
 dist-electron/
 release/
 *.exe
-GestionActivosDesktop/node_modules/
-GestionActivosDesktop/dist/
-GestionActivosDesktop/dist-electron/
-GestionActivosDesktop/*.exe
+/GestionActivosDesktop/node_modules/
+/GestionActivosDesktop/dist/
+/GestionActivosDesktop/dist-electron/
+/GestionActivosDesktop/*.exe
+/MOVDesktop/
+# Certificados y claves privadas
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Archivos temporales
+*.log
+*.tmp
+*~
