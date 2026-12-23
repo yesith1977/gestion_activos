@@ -10,6 +10,8 @@
 
     <title>Gestión de Activos</title>
 
+	<link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
     <link rel="stylesheet"
@@ -32,17 +34,17 @@
         <div id="sidebar"
             class="sidebar text-white p-3">
 
-            <div class="logo-container text-center mb-4">
+		<div class="logo-container d-flex flex-column align-items-center text-center mb-4">
 
-                <i class="bi bi-pc-display-horizontal">
-                </i>
+    <img src="{{ asset('favicon.png') }}"
+         alt="MOV"
+         style="width: 100px; height: 100px; object-fit: contain; display: block;">
 
+    <small class="text-secondary mt-2 d-block">
+        Gestión de Activos
+    </small>
 
-                <small class="text-secondary">
-                    Gestión de Activos
-                </small>
-
-            </div>
+</div>
 
             @auth
 
