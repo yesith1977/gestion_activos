@@ -11,4 +11,13 @@ class TipoActivo extends Model
     protected $primaryKey = 'idtipo';
 
     public $timestamps = false;
+
+    public function activos()
+    {
+        return $this->hasMany(
+            activos::class,
+            'tipo_activo',
+            'idtipo'
+        );
+    }
 }

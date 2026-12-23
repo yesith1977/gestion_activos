@@ -9,7 +9,36 @@ class DashboardController extends Controller
 {
     public function index()
     {
+        // Consultar otros tipos de activos en estado activo
+        $otrosActivos = \App\Models\TipoActivo::query()
+            ->select('idtipo', 'nombreti')
+            ->withCount([
+                'activos as total_activos' => function ($query) {
+                    $query->where('estado', 1);
+                }
+            ])
+            ->whereNotIn('idtipo', [1, 2, 3, 4])
+            ->get()
+            ->filter(fn($tipo) => $tipo->total_activos > 0);
+
+        $activosPorTipo = \App\Models\TipoActivo::query()
+            ->select('idtipo', 'nombreti')
+            ->withCount([
+                'activos as total_activos' => function ($query) {
+                    $query->where('estado', 1);
+                }
+            ])
+            ->get()
+            ->filter(fn($tipo) => $tipo->total_activos > 0)
+            ->sortBy('nombreti')
+            ->values();
         return view('dashboard', [
+            'otrosActivos' => $otrosActivos,
+            'totalActivos' => activos::where('tipo_activo', 1)
+                ->where('estado', 1)
+                ->count(),
+            'activosPorTipo' => $activosPorTipo,
+
             'totalActivos' => activos::where('tipo_activo', 1)
                 ->where('estado', 1)
                 ->count(),
