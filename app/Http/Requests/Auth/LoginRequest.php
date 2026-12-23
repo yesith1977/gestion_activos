@@ -6,6 +6,7 @@ use Illuminate\Auth\Events\Lockout;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -65,6 +66,11 @@ class LoginRequest extends FormRequest
         }
 
         event(new Lockout($this));
+	Log::channel('syslog')->warning('MOV_WEB_LOGIN_LOCKOUT', [
+         'ip' => $this->ip(),
+             'fecha' => now('America/Bogota')->format('Y-m-d H:i:s'),
+             'servicio' => 'MOV-WEB',
+    ]);
 
         $seconds = RateLimiter::availableIn($this->throttleKey());
 
