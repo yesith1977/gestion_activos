@@ -25,14 +25,7 @@
             <x-input-error :messages="$errors->get('password')" class="mt-2" />
         </div>
 
-        <div class="guest-remember">
-            <label for="remember_me" class="inline-flex items-center">
-                <input id="remember_me" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="remember">
-                <span class="ms-2 text-sm text-gray-600">Recordarme</span>
-            </label>
-        </div>
-
-        <div class="guest-actions">
+       <div class="guest-actions">
             @if (Route::has('password.request'))
                 <a class="guest-forgot" href="{{ route('password.request') }}">
                     ¿Olvidaste tu contraseña?

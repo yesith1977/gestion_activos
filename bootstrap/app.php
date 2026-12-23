@@ -6,6 +6,9 @@ use Illuminate\Foundation\Configuration\Middleware;
 use Illuminate\Http\Request;
 
 use Spatie\Permission\Middleware\RoleMiddleware;
+use App\Http\Middleware\SeleccionarConexionUsuario;
+use App\Http\Middleware\SeleccionarConexionApi;
+use Illuminate\Session\Middleware\StartSession;
 
 return Application::configure(basePath: dirname(__DIR__))
 
@@ -17,11 +20,18 @@ return Application::configure(basePath: dirname(__DIR__))
     )
 
     ->withMiddleware(function (Middleware $middleware): void {
+    // Seleccionar la conexión PostgreSQL después de iniciar la sesión.
+    $middleware->insertAfterInGroup(
+                'web',
+            StartSession::class,
+                SeleccionarConexionUsuario::class
+    );
 
         // Registrar middleware de roles
         $middleware->alias([
-            'role' => RoleMiddleware::class,
-        ]);
+           'role' => RoleMiddleware::class,
+            'conexion.api' => SeleccionarConexionApi::class,
+    ]);
 
         // Conservar la excepcion CSRF existente
         $middleware->validateCsrfTokens(

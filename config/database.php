@@ -115,6 +115,21 @@ return [
             // 'trust_server_certificate' => env('DB_TRUST_SERVER_CERTIFICATE', 'false'),
         ],
 
+	'pgsql_secundaria' => [
+            'driver' => 'pgsql',
+	    'host' => env('DB_SECONDARY_HOST', '10.45.7.3'),
+	    'port' => env('DB_SECONDARY_PORT', '5432'),
+	    'database' => env('DB_SECONDARY_DATABASE', 'mov'),
+	    'username' => env('DB_SECONDARY_USERNAME'),
+	    'password' => env('DB_SECONDARY_PASSWORD'),
+	    'charset' => 'utf8',
+	    'prefix' => '',
+	    'prefix_indexes' => true,
+	    'search_path' => 'public',
+	    'sslmode' => env('DB_SECONDARY_SSLMODE', 'verify-full'),
+	    'sslrootcert' => env('DB_SECONDARY_SSLROOTCERT', '/etc/mov/certs/mov-ca.crt'),
+	],
+
     ],
 
     /*

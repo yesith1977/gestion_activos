@@ -12,7 +12,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\MovimientoApiController;
 use App\Http\Controllers\Api\ActivoController;
 
-Route::middleware('auth:sanctum')->group(function () {
+Route::middleware(['auth:sanctum', 'conexion.api'])->group(function () {
 
     Route::get('/activos', [ActivoController::class,'index']);
     Route::get('/activo/{id}', [ActivoController::class,'show']);
@@ -20,10 +20,10 @@ Route::middleware('auth:sanctum')->group(function () {
 
     //Route::post('/activo', [ActivoController::class,'store']);
 	Route::post('/activo', [ActivoController::class, 'store'])
-    ->middleware(['auth:sanctum', 'role:Administrador|Inventario,web']);
+    ->middleware('role:Administrador|Inventario,sanctum');
 
 	Route::put('/activo/{id}', [ActivoController::class, 'update'])
-    ->middleware(['auth:sanctum', 'role:Administrador|Inventario,web']);
+    ->middleware('role:Administrador|Inventario,sanctum');
 
     //Route::put('/activo/{id}', [ActivoController::class,'update']);
 
@@ -43,7 +43,7 @@ Route::middleware('auth:sanctum')->group(function () {
 //);
 
 Route::get('/activo/{id}/historial', [ActivoController::class, 'historial'])
-    ->middleware('auth:sanctum');
+    ->middleware(['auth:sanctum', 'conexion.api']);
 
 Route::middleware('throttle:5,1')->post('/login', function (Request $request) {
 
@@ -88,7 +88,7 @@ Route::middleware('throttle:5,1')->post('/login', function (Request $request) {
 |--------------------------------------------------------------------------
 */
 
-Route::middleware('auth:sanctum')->group(function () {
+Route::middleware(['auth:sanctum', 'conexion.api'])->group(function () {
 
     /*
     |--------------------------------------------------------------------------
@@ -247,7 +247,7 @@ Route::get(
 
     //Route::post('/movimientos', [MovimientoApiController::class, 'store']);
 	Route::post('/movimientos', [MovimientoApiController::class, 'store'])
-    ->middleware('role:Administrador|Inventario,web');
+    ->middleware('role:Administrador|Inventario,sanctum');
 
     Route::get('/ciudades', [MovimientoApiController::class, 'ciudades']);
 
