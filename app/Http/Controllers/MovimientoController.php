@@ -197,7 +197,7 @@ class MovimientoController extends Controller
                     'rpm' => $activo->rpm,
                     'movimiento' => $tipoMovimiento->idmov,
                     'fecha_movimiento' => $fechaMovimiento,
-                    'fecha_actual' => now(),
+                    'fecha_actual' => now('America/Bogota')->format('Y-m-d H:i:s'),
                     'ciudad' => $ciudadRegistro,
                     'oficina' => $oficinaRegistro,
                     'nombrere' => $this->usaDatosDeRecepcion($tipoMovimiento) && isset($validated['nombrere'])
